@@ -1,0 +1,12 @@
+study_id,raw_script_tested,raw_returncode,empirical_raw_exec_pass,raw_error_summary
+S01,20241125_BRCA.R,1,0,Error in library(openxlsx) : there is no package called 'openxlsx'
+S04,08.prognostic_model_lasso_cox.R,1,0,Error in library(caret) : there is no package called 'caret'
+S08,main,1,0,Error in library(randomForestSRC) :
+S09,scripts/03_fig4_sni_construction.R,1,0,Error in library(Mime1) : there is no package called 'Mime1'
+S10,Code/02_lassocox.r,1,0,"Error in gzfile(file, ""rb"") : cannot open the connection"
+S11,multiCox.txt,1,0,"Error in setwd("""") : cannot change working directory"
+S13,step_8_submodule.R,1,0,Error in library(ComplexHeatmap) :
+S14,9.modle.R,1,0,Error in library(caret) : there is no package called 'caret'
+S15,scripts/20230913_BRCA.R,1,0,Error in library(openxlsx) : there is no package called 'openxlsx'
+S18,scripts/01_prognostic_model_construction.R,1,0,"Error in data.table::fread(""gen2e.txt"") :"
+S19,bulk_pipeline.R,-2,0,TimeoutExpired (30s)

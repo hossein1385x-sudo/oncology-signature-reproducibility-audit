@@ -1,0 +1,172 @@
+Phase L3 v4.0 | RSF=TRUE | GBM=TRUE 
+BASE_DIR   : C:/Users/pishtazrayne- HEMATI/Desktop/fin2 
+INPUT_DIR  : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_inputs 
+OUTPUT_DIR : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Started at : 2026-12-27 16:47:56.279419 
+
+=== Pre-flight check === 
+Files in input_dir (2): 
+  S02.csv 
+  S13.csv 
+
+[!] MISSING expected studies (8): S01, S07, S09, S12, S14, S15, S17, S20 
+
+=== Processing 2 studies === 
+
+>>> Processing S02 ... 
+[OK] S02 completed in 194.7s 
+
+>>> Processing S13 ... 
+[OK] S13 completed in 82.0s 
+
+=== DONE === 
+Processed (2): S02, S13 
+Failed (0):  
+Outputs: C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Phase L3 v4.0 | RSF=TRUE | GBM=TRUE 
+BASE_DIR   : C:/Users/pishtazrayne- HEMATI/Desktop/fin2 
+INPUT_DIR  : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_inputs 
+OUTPUT_DIR : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Started at : 2026-12-27 17:21:50.320169 
+
+=== Pre-flight check === 
+Files in input_dir (6): 
+  S02.csv 
+  S07.csv 
+  S12.csv 
+  S13.csv 
+  S17.csv 
+  S20.csv 
+
+[!] MISSING expected studies (4): S01, S09, S14, S15 
+
+=== Processing 6 studies === 
+
+>>> Processing S02 ... 
+[OK] S02 completed in 195.3s 
+
+>>> Processing S07 ... 
+[OK] S07 completed in 96.8s 
+
+>>> Processing S12 ... 
+[OK] S12 completed in 101.7s 
+
+>>> Processing S13 ... 
+[OK] S13 completed in 81.5s 
+
+>>> Processing S17 ... 
+[ERROR] S17: Univariate_Cox requires exactly 1 feature 
+[FAIL] S17 (0.1s) - see above 
+
+>>> Processing S20 ... 
+[OK] S20 completed in 140.3s 
+
+=== DONE === 
+Processed (5): S02, S07, S12, S13, S20 
+Failed (1): S17 
+Outputs: C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Phase L3 v4.0 | RSF=TRUE | GBM=TRUE 
+BASE_DIR   : C:/Users/pishtazrayne- HEMATI/Desktop/fin2 
+INPUT_DIR  : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_inputs 
+OUTPUT_DIR : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Started at : 2026-12-27 18:02:14.586413 
+
+=== Pre-flight check === 
+Files in input_dir (8): 
+  S02.csv 
+  S07.csv 
+  S09.csv 
+  S12.csv 
+  S13.csv 
+  S14.csv 
+  S17.csv 
+  S20.csv 
+
+[!] MISSING expected studies (2): S01, S15 
+
+=== Processing 8 studies === 
+
+>>> Processing S02 ... 
+[OK] S02 completed in 202.3s 
+
+>>> Processing S07 ... 
+[OK] S07 completed in 97.4s 
+
+>>> Processing S09 ... 
+[OK] S09 completed in 121.5s 
+
+>>> Processing S12 ... 
+[OK] S12 completed in 103.9s 
+
+>>> Processing S13 ... 
+[OK] S13 completed in 83.6s 
+
+>>> Processing S14 ... 
+[OK] S14 completed in 110.7s 
+
+>>> Processing S17 ... 
+[ERROR] S17: Univariate_Cox requires exactly 1 feature 
+[FAIL] S17 (0.1s) - see above 
+
+>>> Processing S20 ... 
+[OK] S20 completed in 140.1s 
+
+=== DONE === 
+Processed (7): S02, S07, S09, S12, S13, S14, S20 
+Failed (1): S17 
+Outputs: C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Phase L3 v4.0 | RSF=TRUE | GBM=TRUE 
+BASE_DIR   : C:/Users/pishtazrayne- HEMATI/Desktop/fin2 
+INPUT_DIR  : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_inputs 
+OUTPUT_DIR : C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 
+Started at : 2026-12-27 19:02:53.356571 
+
+=== Pre-flight check === 
+Files in input_dir (10): 
+  S01.csv 
+  S02.csv 
+  S07.csv 
+  S09.csv 
+  S12.csv 
+  S13.csv 
+  S14.csv 
+  S15.csv 
+  S17.csv 
+  S20.csv 
+
+=== Processing 10 studies === 
+
+>>> Processing S01 ... 
+[OK] S01 completed in 123.2s 
+
+>>> Processing S02 ... 
+[OK] S02 completed in 199.9s 
+
+>>> Processing S07 ... 
+[OK] S07 completed in 95.3s 
+
+>>> Processing S09 ... 
+[OK] S09 completed in 120.9s 
+
+>>> Processing S12 ... 
+[OK] S12 completed in 101.4s 
+
+>>> Processing S13 ... 
+[OK] S13 completed in 82.2s 
+
+>>> Processing S14 ... 
+[OK] S14 completed in 110.2s 
+
+>>> Processing S15 ... 
+[OK] S15 completed in 122.0s 
+
+>>> Processing S17 ... 
+[OK] S17 completed in 82.7s 
+
+>>> Processing S20 ... 
+[OK] S20 completed in 138.1s 
+
+=== DONE === 
+Processed (10): S01, S02, S07, S09, S12, S13, S14, S15, S17, S20 
+Failed (0):  
+Outputs: C:/Users/pishtazrayne- HEMATI/Desktop/fin2/data/l3_outputs 

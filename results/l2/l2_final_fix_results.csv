@@ -1,0 +1,6 @@
+study_id,command,timeout_sec,elapsed_sec,raw_returncode,pass,category,detail
+S01,20241125_BRCA.R,300,3.8,1,0,PACKAGE_MISSING,missing: RisktypeProfiler
+S02,rmarkdown::render('data_analysis.Rmd'),300,0.9,1,0,PANDOC_MISSING,pandoc still missing
+S08,main,300,6.2,1,0,PACKAGE_MISSING,missing: CoxBoost
+S15,scripts/20230913_BRCA.R,300,3.8,1,0,PACKAGE_MISSING,missing: RisktypeProfiler
+S19,bulk_pipeline.R,300,19.5,1,0,PACKAGE_MISSING,missing: estimate

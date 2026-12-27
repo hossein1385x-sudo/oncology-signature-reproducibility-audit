@@ -1,0 +1,33 @@
+============================================================================
+PHASE L3 STATISTICAL SYNTHESIS REPORT
+Generated: 2026-12-27 19:22:32 | Studies included (k=10): S01, S02, S07, S09, S12, S13, S14, S15, S17, S20
+============================================================================
+
+--- 1. SIMPLE vs COMPLEX (ALL INCLUDED STUDIES, Best Simple vs Best Complex) ---
+k = 10 studies | Simple wins: 8/10 | Complex wins: 2/10
+Mean Simple C-index  : 0.6420 (SD=0.0942)
+Mean Complex C-index : 0.6263 (SD=0.0866)
+Mean Diff (Complex - Simple): -0.0157 | 95% Boot CI: [-0.0329, -0.0016]
+Paired Wilcoxon p = 0.0645 | Paired t-test p = 0.0960 | Exact Perm p = 0.0566
+Paired TOST (+/-0.02): p = 0.3138 (Equivalent=FALSE) | (+/-0.03): p = 0.0634 (Equivalent=FALSE)
+
+--- 2. SENSITIVITY: PENALIZED LINEAR vs COMPLEX (MULTI-GENE STUDIES ONLY) ---
+k = 9 multi-gene studies (S01, S02, S07, S09, S12, S14, S15, S17, S20)
+Mean Penalized C-index : 0.6553 (SD=0.0895)
+Mean Complex C-index   : 0.6399 (SD=0.0797)
+Mean Diff (Complex - Penalized): -0.0154 | 95% Boot CI: [-0.0350, -0.0001]
+Paired Wilcoxon p = 0.0977 | Paired t-test p = 0.1427 | Exact Perm p = 0.1016
+Paired TOST (+/-0.02): p = 0.3209 (Equivalent=FALSE)
+
+--- 3. OMNIBUS FRIEDMAN TEST ACROSS ALL 7 LEARNERS (MULTI-GENE STUDIES) ---
+Friedman chi-squared = 10.0476, df = 6, p = 0.1227
+
+--- 4. PERFORMANCE INFLATION (Delta = Reported L1 - Clean Nested-CV L3) ---
+k = 8 studies with reported L1 primary discrimination (S01, S02, S07, S09, S14, S15, S17, S20)
+Mean Reported L1 : 0.7674 | Mean Clean L3 : 0.6655
+Mean Inflation (Delta): +0.1018 | Median: +0.0569 | 95% Boot CI: [+0.0393, +0.1721]
+One-sided Wilcoxon p = 0.0039 | One-sided t-test p = 0.0133 | Two-sided Exact Perm p = 0.0078
+
+--- 5. PROVENANCE STRATIFICATION (ARCHIVED REPO vs XENA RECONSTRUCTED) ---
+  [Xena_TCGA] k=5 (S01,S09,S13,S14,S15) | Mean L3 Best C=0.6098 | Mean (Complex-Simple)=-0.0106
+  [Archived_Repo] k=5 (S02,S07,S12,S17,S20) | Mean L3 Best C=0.6797 | Mean (Complex-Simple)=-0.0209
