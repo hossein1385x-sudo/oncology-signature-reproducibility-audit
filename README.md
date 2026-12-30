@@ -9,7 +9,7 @@ This repository contains the complete, reproducible codebase, audit codebooks, s
 
 - **Phase L1 (Quantitative Extraction):** Extraction of reported training, internal validation, and external validation discrimination metrics (`C-index`, 1/3/5-year time-dependent `AUC`) and methodological/PROBAST risk-of-bias indicators across all 20 studies.
 - **Phase L2 (Computational Reproducibility & Code Audit):** Line-by-line static and empirical execution audit of all 19 code-matched GitHub repositories (`S06` excluded from code-matched denominators due to repository-manuscript mismatch), including dependency installation sweeps and minimized empirical reconstructions.
-- **Phase L3 (Leakage-Resistant Nested Cross-Validation Benchmark):** Standardized, zero-leakage `5 × 5` repeated nested cross-validation (`25` outer test folds per study) across **10 evaluable studies (`S01, S02, S07, S09, S12, S13, S14, S15, S17, S20`)**, comparing **Simple linear learners** (`Ridge_Cox`, `LASSO_min`, `LASSO_1se`, `ElasticNet`, `Stepwise_Cox`, `Univariate_Cox`) against **Complex nonlinear learners** (`RSF`, `GBM_Cox`) on an equal footing.
+- **Phase L3 (Leakage-Resistant Nested Cross-Validation Benchmark):** Standardized, leakage-resistant (downstream leakage eliminated conditional on published gene panels; upstream gene-selection leakage remains) `5 × 5` repeated nested cross-validation (`25` outer test folds per study) across **10 evaluable studies (`S01, S02, S07, S09, S12, S13, S14, S15, S17, S20`)**, comparing **Simple linear learners** (`Ridge_Cox`, `LASSO_min`, `LASSO_1se`, `ElasticNet`, `Stepwise_Cox`, `Univariate_Cox`) against **Complex nonlinear learners** (`RSF`, `GBM_Cox`) on an equal footing.
 
 ---
 
@@ -28,12 +28,13 @@ This repository contains the complete, reproducible codebase, audit codebooks, s
 | Computational environment documented (positive practice) | 3 / 19 | 15.8% |
 
 ### 2. Phase L3 Performance Inflation (`Delta = Reported L1 − Clean Nested-CV L3`)
-Across the **8 studies** with reported L1 primary discrimination metrics (`S01, S02, S07, S09, S14, S15, S17, S20`):
-- **Mean Reported L1:** `0.7674` vs. **Mean Clean Nested-CV L3:** `0.6655`
-- **Mean Performance Inflation (`Delta`):** **`+0.1018`** (Median: `+0.0569`; 95% Bootstrap CI: `[+0.0393, +0.1721]`)
-- **Hypothesis Tests:** One-sided paired Wilcoxon `p = 0.0039`; one-sided paired t-test `p = 0.0133`; two-sided exact sign-flip permutation `p = 0.0078`.
+Across the **9 cohort-matched studies** with verified primary discrimination metrics (`S01, S02, S07, S09, S13, S14, S15, S17, S20`):
+- **Mean Reported L1:** `0.745` vs. **Mean Clean Nested-CV L3:** `0.649`
+- **Mean Performance Inflation (`Delta`):** **`+0.096`** (Median: `+0.109`; 95% Bootstrap CI: `[+0.044, +0.151]`)
+- **Hypothesis Tests:** One-sided paired Wilcoxon `P = .002`; one-sided paired t-test `P = .006`; two-sided exact sign-flip permutation `P = .004`.
+- Because published gene panels were selected across whole cohorts, upstream gene-selection leakage remains; `+0.096` is therefore a conservative lower bound on end-to-end inflation.
 
-### 3. Simple Linear vs. Complex Nonlinear Learners Under Zero Leakage (`k = 10` studies)
+### 3. Simple Linear vs. Complex Nonlinear Learners Conditional on Published Gene Panels (`k = 10` studies)
 - **Win Rate:** Simple models outperformed Complex models in **8 / 10 studies** (`S01, S02, S07, S13, S14, S15, S17, S20`).
 - **Mean C-index:** Simple `0.6420` (SD `0.0942`) vs. Complex `0.6263` (SD `0.0866`); Mean difference (`Complex − Simple`) = **`−0.0157`** (95% Bootstrap CI: `[−0.0329, −0.0016]`; Exact permutation `p = 0.0566`).
 - **Multi-Gene Ranking (`k = 9`, excluding single-feature `S13`):** All 5 linear Cox models ranked ahead of nonlinear models (`Ridge_Cox = 0.6482`, `LASSO_min = 0.6475`, `ElasticNet = 0.6458`, `Stepwise_Cox = 0.6387`, `LASSO_1se = 0.6383`, `RSF = 0.6357`, `GBM_Cox = 0.6354`; Friedman `chi² = 10.05`, `p = 0.1227`).
@@ -43,7 +44,7 @@ Across the **8 studies** with reported L1 primary discrimination metrics (`S01, 
 
 ## Anti-Leakage Architecture (Phase L3)
 
-Every data-dependent transformation is fit **strictly inside each outer training fold** and frozen before application to the outer test fold:
+Every data-dependent transformation is fit **strictly inside each outer training fold** and frozen before application to the outer test fold. This eliminates downstream modeling, preprocessing, tuning, and cutoff leakage conditional on published gene panels; it does not remove upstream gene-selection leakage from whole-cohort panel selection:
 1. Event-stratified repeated outer CV (`5 repeats × 5 folds = 25` outer test folds; deterministic `seed = 20260101`).
 2. Median imputation, zero/near-zero variance filtering, and gene-wise Z-score scaling (`mean`, `SD`) fit only on outer training folds.
 3. Univariate Cox screening (`BH-FDR < 0.10` with logged top-`k` fallback) fit only on outer training folds.
